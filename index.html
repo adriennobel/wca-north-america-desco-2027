@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESCO 2027 | Planning & Participation Dashboard</title>
+<style>
+:root{--navy:#13233f;--blue:#315f91;--teal:#168b83;--gold:#e6ae52;--ink:#1d2939;--muted:#667085;--bg:#f4f6fa;--line:#e6eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#13233f,#244c70);color:white;padding:38px max(22px,calc((100% - 1180px)/2)) 34px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:#b9d7e9}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.08;margin:10px 0 10px;letter-spacing:-.03em}
+header p{color:#d9e6f1;max-width:730px;margin:0}.meta{margin-top:19px;color:#b9cbd9;font-size:12px}
+main{max-width:1180px;margin:26px auto 60px;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:32px 0 14px}
+h2{font-size:20px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px rgba(16,24,40,.035);min-width:0}
+.kpi{grid-column:span 3;padding:19px 20px}.kpi .num{font-size:32px;font-weight:750;letter-spacing:-.04em;color:var(--navy);line-height:1.1}.kpi .label{font-size:13px;color:var(--muted);margin-top:8px}.kpi .hint{font-size:11px;color:#8993a3;margin-top:4px}
+.span6{grid-column:span 6}.span12{grid-column:span 12}.span4{grid-column:span 4}
+.chart-title{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:3px}.chart-note{font-size:12px;color:var(--muted);margin-bottom:15px}
+.barlist{display:flex;flex-direction:column;gap:11px}.barrow{display:grid;grid-template-columns:minmax(110px, 1.1fr) 2fr 34px;gap:10px;align-items:center;font-size:12px}
+.barlabel{color:#344054;overflow-wrap:anywhere}.track{height:9px;background:#eef1f5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#315f91,#168b83)}.barval{text-align:right;color:#475467;font-variant-numeric:tabular-nums;font-weight:650}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pill{background:#edf4f8;color:#234b6a;padding:7px 10px;border-radius:20px;font-size:12px}
+.insight{border-left:3px solid var(--teal);padding:3px 0 3px 13px;margin:12px 0;color:#344054;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#667085}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.foot{color:#7b8492;font-size:11px;margin-top:26px;border-top:1px solid var(--line);padding-top:15px}
+.notice{background:#fff8e8;border:1px solid #f4dfb5;border-radius:12px;padding:13px 16px;color:#76531b;font-size:12px;margin-top:16px}
+@media(max-width:800px){.kpi{grid-column:span 6}.span6,.span4{grid-column:span 12}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:450px){.kpi{grid-column:span 12}.barrow{grid-template-columns:minmax(92px,1fr) 1.3fr 27px;gap:7px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">WCA North America · Community planning</div>
+<h1>DESCO 2027<br>Planning & Participation</h1>
+<p>A snapshot of member feedback to help guide the date, destination, budget, program and volunteer planning for DESCO 2027.</p>
+<div class="meta">SURVEY SNAPSHOT · 16 RESPONSES · AGGREGATED RESULTS ONLY</div></header>
+<main>
+<div class="grid" id="kpis"></div>
+<div class="section-head"><div><h2>Attendance & timing</h2><p class="sub">What members say about attending and when they are available.</p></div></div>
+<div class="grid">
+ <section class="card span6"><div id="attendance"></div></section>
+ <section class="card span6"><div id="months"></div></section>
+ <section class="card span6"><div id="duration"></div></section>
+ <section class="card span6"><div id="format"></div></section>
+</div>
+<div class="section-head"><div><h2>Destination & budget</h2><p class="sub">Location preferences, lodging expectations and affordability signals.</p></div></div>
+<div class="grid">
+ <section class="card span6"><div id="states"></div><div class="insight">Maryland leads the structured destination selections. Texas, Hawaii and North Carolina are the next most-mentioned options.</div></section>
+ <section class="card span6"><div id="factors"></div><p class="sub">Average rank (1 = highest priority). Lower values indicate higher priority.</p></section>
+ <section class="card span4"><div id="accommodation"></div></section>
+ <section class="card span4"><div id="budgetAdult"></div></section>
+ <section class="card span4"><div id="budgetHousehold"></div></section>
+</div>
+<div class="section-head"><div><h2>Program & activities</h2><p class="sub">The mix of spiritual sessions, fellowship and recreation members want.</p></div></div>
+<div class="grid">
+ <section class="card span6"><div id="balance"></div></section>
+ <section class="card span6"><div id="program"></div></section>
+ <section class="card span6"><div id="activities"></div></section>
+ <section class="card span6"><div id="obstacles"></div></section>
+</div>
+<div class="section-head"><div><h2>Volunteers & participation</h2><p class="sub">Potential planning support and session facilitation.</p></div></div>
+<div class="grid">
+ <section class="card span6"><div id="teams"></div></section>
+ <section class="card span6"><div id="facilitate"></div></section>
+ <section class="card span6"><div id="volunteerHours"></div></section>
+ <section class="card span6"><div id="volunteerNote"></div></section>
+</div>
+<div class="notice"><strong>How to read this:</strong> This dashboard summarizes 16 submitted survey responses, not a census of all WCA North America members. Multi-select questions count each selection, so totals can exceed 16. Destination counts use the structured state/province selection question; open-ended location suggestions are not included in that chart.</div>
+<div class="foot">Prepared from the DESCO 2027 Planning & Participation Survey. Individual names, emails and respondent-level answers are not included. Results should be refreshed as additional responses are collected.</div>
+</main>
+<script>
+const D={"months": [["August", 11], ["July", 11], ["June", 6], ["December", 2], ["May", 1]], "states": [["Maryland (MD)", 7], ["Texas (TX)", 4], ["Hawaii (HI)", 3], ["North Carolina (NC)", 3], ["Rhode Island (RI)", 2], ["Florida (FL)", 2], ["New York (NY)", 2], ["Massachusetts (MA)", 2], ["Tennessee (TN)", 2], ["Ontario (ON)", 2]], "obstacles": [["Work commitments", 10], ["Vacation/PTO", 8], ["Children's schedules", 6], ["Cost", 6], ["Family commitments", 4], ["Travel distance", 4], ["Health concerns", 3], ["Other", 3]], "activities": [["Worship Night", 12], ["Game Night", 12], ["Sightseeing", 11], ["Community Service Project", 10], ["Beach Day", 10], ["Team Sports", 9], ["Hiking", 9], ["Theme Parks", 9], ["Small Group Discussions", 8], ["Pool Activities", 7], ["Talent Show", 4]], "teams": [["Session Planning", 5], ["Worship & Prayer", 4], ["Budget & Finance", 4], ["Food Coordination", 4], ["Photography / Media", 3], ["Communications", 3], ["Activities", 3], ["Children's Activities", 3], ["Venue Search", 2], ["Registration", 2]], "facilitate": [["Group Discussions", 7], ["Worship", 5], ["Personal or Professional Development", 4], ["Prayer", 4], ["Other", 4], ["Evangelism / Preaching", 2], ["Bible Study", 1]], "duration": {"4 nights": 6, "5 nights": 5, "3 nights": 3, "7 nights": 1, "6 nights": 1}, "format": {"Balanced sessions and activities": 13, "More activities and less sessions": 3}, "accommodation": {"Large villa where everyone stays together": 8, "Resort": 4, "No preference": 3, "Hotel": 1}, "budgetAdult": {"$400-$700": 14, "$700-$1,000": 1, "Under $400": 1}, "budgetHousehold": {"Under $500": 5, "$500-$1,000": 4, "$1,000-$1,500": 3, "$2,000+": 2, "$1,500-$2,000": 2}, "attendance": {"Very likely": 10, "Somewhat likely": 5, "Unsure": 1}, "importance": {"Extremely important": 10, "Somewhat important": 4, "Neutral": 2}, "balance": {"60% Sessions / 40% Activities": 6, "50% Sessions / 50% Activities": 5, "40% Sessions / 60% Activities": 2, "70% Sessions / 30% Activities": 2, "30% Sessions / 70% Activities": 1}, "volunteerHours": {"1-2 hours": 10, "3-5 hours": 4, "Less than 1 hour": 2}, "locationFactors": [["Affordability", 2.69], ["Quality of lodging", 3.5], ["Flight accessibility", 3.69], ["Driving distance", 4.5], ["Ability to house everyone together", 4.62], ["Family friendliness", 4.75], ["Tourist attractions", 6.12], ["Weather", 6.12]], "programImportance": {"Teaching sermons": {"Very Important": 13, "Good": 3}, "Prayer sessions": {"Very Important": 14, "Good": 2}, "Bible study": {"Very Important": 12, "Good": 4}, "Discussion groups": {"Very Important": 15, "Not too important": 1}, "Testimony sessions": {"Good": 7, "Very Important": 7, "Not too important": 2}, "Personal development workshops": {"Very Important": 11, "Good": 5}, "Personal retreat time": {"Very Important": 10, "Good": 6}}};
+const total=16;
+const fmt=(n)=>`${n} (${Math.round(n/total*100)}%)`;
+function bars(id,title,arr,opts={}) {
+ const el=document.getElementById(id); if(!el)return;
+ const max=opts.max||Math.max(...arr.map(x=>x[1]),1);
+ el.innerHTML=`<div class="chart-title">${title}</div>${opts.note?`<div class="chart-note">${opts.note}</div>`:''}<div class="barlist">${arr.map(([label,val])=>`<div class="barrow"><div class="barlabel">${label}</div><div class="track"><div class="fill" style="width:${Math.max(2,val/max*100)}%"></div></div><div class="barval">${opts.decimal?val:val}</div></div>`).join('')}</div>`;
+}
+function tableBars(id,title,obj){bars(id,title,Object.entries(obj).sort((a,b)=>b[1]-a[1]));}
+const likely=D.attendance["Very likely"]+D.attendance["Somewhat likely"];
+const kpis=[
+ [total,"Survey responses","Submitted responses in this workbook"],
+ [fmt(likely), "Likely / very likely","Assuming dates and costs are reasonable"],
+ [ "11 each", "July & August", "Most-selected months"],
+ [D.states[0][0].replace(/ \(.+\)/,''), "Top destination selection",`${D.states[0][1]} of ${total} respondents`]
+];
+document.getElementById('kpis').innerHTML=kpis.map(([n,l,h])=>`<div class="card kpi"><div class="num">${n}</div><div class="label">${l}</div><div class="hint">${h}</div></div>`).join('');
+tableBars('attendance','Attendance likelihood',D.attendance);
+bars('months','Months that work best',D.months);
+tableBars('duration','Ideal DESCO duration',D.duration);
+tableBars('format','Preferred format',D.format);
+bars('states','Most-selected destination states / provinces',D.states);
+bars('factors','Location decision factors (average rank)',D.locationFactors.map(([a,b])=>[a,b]),{max:8,decimal:true});
+tableBars('accommodation','Preferred accommodation',D.accommodation);
+tableBars('budgetAdult','Lodging + event budget per adult',D.budgetAdult);
+tableBars('budgetHousehold','Total household budget incl. travel',D.budgetHousehold);
+tableBars('balance','Preferred sessions / activities balance',D.balance);
+const p=D.programImportance;
+const imp=Object.entries(p).map(([k,v])=>[k,v['Very Important']||0]).sort((a,b)=>b[1]-a[1]);
+bars('program','Program elements rated “Very Important”',imp,{max:total});
+bars('activities','Activities of interest',D.activities);
+bars('obstacles','Potential attendance obstacles',D.obstacles);
+bars('teams','Planning areas members selected',D.teams);
+bars('facilitate','Areas members could help facilitate',D.facilitate);
+tableBars('volunteerHours','Monthly planning time available',D.volunteerHours);
+document.getElementById('volunteerNote').innerHTML=`<div class="chart-title">What the volunteer responses suggest</div>
+<div class="insight"><strong>7 of 16</strong> respondents said they would be willing to facilitate a session; another 8 selected “Maybe”.</div>
+<div class="insight"><strong>Session Planning</strong> is the most selected planning area (5 selections), followed by Worship & Prayer, Budget & Finance, and Food Coordination (4 each).</div>
+<div class="insight">The largest stated attendance barriers are work commitments (10), vacation/PTO (8), and children’s schedules and cost (6 each).</div>`;
+</script>
+</body></html>
